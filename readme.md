@@ -3,7 +3,7 @@
 - Ultralytics, OpenCV and keyboard listener `pip install ultralytics opencv-python pynput`
 - torch with NVIDIA GPU with CUDA support is recommended (but optional) 
 - installing torch varies based on your system - look at https://pytorch.org/get-started/locally/
-- yolo26n.pt to large to upload to github dowmload from https://platform.ultralytics.com/ultralytics/yolo26/yolo26x
+- yolo26n.pt to large to upload to github dowmload from https://platform.ultralytics.com/ultralytics/yolo26/yolo26x and place in the main folder
 ## Running the code
 #### 1.  Auto-Annotate Raw Videos 
 - `python dataAnnotate.py` annotates frames from the selected videos and saves them.
