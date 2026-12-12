@@ -24,3 +24,5 @@
 `python fineTune.py` trains the detector with chosen parameters.
 #### 5. Count Vehicles
 `python count.py` use your updated model to count vehicles `Q` to quit. Prints counts and timing when done.  
+## Notes
+- due to LFS only compressed videos have been included
