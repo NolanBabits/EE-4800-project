@@ -1,0 +1,3 @@
+Video processing completed or stream ended.
+Frames measured (from frame 5): 9671
+Average latency per frame: 40.34 ms (24.79 FPS)

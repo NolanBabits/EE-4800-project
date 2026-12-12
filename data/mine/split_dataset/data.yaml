@@ -1,0 +1,7 @@
+path: D:\Documents\EE 4800 project\data\mine\split_dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 2
+names: ['car', 'truck']

@@ -1,0 +1,27 @@
+45 epochs completed in 0.160 hours.
+Optimizer stripped from D:\Documents\EE 4800 project\runs\detect\train-9\weights\last.pt, 5.5MB
+Optimizer stripped from D:\Documents\EE 4800 project\runs\detect\train-9\weights\best.pt, 5.5MB
+
+Validating D:\Documents\EE 4800 project\runs\detect\train-9\weights\best.pt...
+YOLO26n summary (fused): 121 layers, 2,389,978 parameters, 0 gradients, 5.4 GFLOPs
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 4/4 3.0it/s 1.3s
+                   all        222        517      0.866      0.756      0.881      0.688
+                   car        119        169      0.851       0.71      0.836      0.573
+                 truck        190        348       0.88      0.802      0.926      0.804
+Speed: 0.6ms preprocess, 0.9ms inference, 0.0ms loss, 1.5ms postprocess per image
+Results saved to D:\Documents\EE 4800 project\runs\detect\train-9
+YOLO26n summary (fused): 121 layers, 2,389,978 parameters, 0 gradients, 5.4 GFLOPs
+val: Fast image access  (ping: 0.1±0.0 ms, read: 191.8±48.3 MB/s, size: 281.4 KB)
+val: Scanning D:\Documents\EE 4800 project\data\mine\split_dataset\labels\test.cache... 149 images…: 100% ━━━━━━━━━━━━ 149/149  0.0s
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 10/10 2.7s/it 26.9s
+                   all        149        329      0.836      0.836      0.879        0.7
+                   car         78        110      0.786      0.818       0.83      0.616
+                 truck        129        219      0.886      0.853      0.928      0.785
+Speed: 1.2ms preprocess, 3.5ms inference, 0.0ms loss, 1.3ms postprocess per image
+Results saved to D:\Documents\EE 4800 project\runs\detect\val-5
+
+Test Split Results (D:\Documents\EE 4800 project\runs\detect\train-9\weights\best.pt):
+  Precision : 0.8359
+  Recall    : 0.8358
+  mAP@0.50  : 0.8791
+  mAP@50-95 : 0.7004
