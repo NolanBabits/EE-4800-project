@@ -407,3 +407,127 @@
 2026-12-12 16:18:28,931 | INFO | [Session #7] Frame 79 (+2.64s) | car -> Left Lane (OUT)
 2026-12-12 16:18:30,680 | INFO | [Session #7] Frame 141 (+4.70s) | truck -> Right Lane (IN)
 2026-12-12 16:18:31,283 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:07:23,370 | INFO | Started Session #8 | Source: data/mine/vid/5.MP4
+2026-12-13 14:07:32,207 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:09:22,121 | INFO | Started Session #9 | Source: data/mine/vid/5.MP4
+2026-12-13 14:09:25,692 | INFO | [Session #9] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:09:26,948 | INFO | [Session #9] Frame 141 (+4.70s) | truck -> Right Lane (IN)
+2026-12-13 14:09:27,992 | INFO | [Session #9] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:09:31,263 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:14:10,522 | INFO | Started Session #10 | Source: data/mine/vid/5.MP4
+2026-12-13 14:14:13,618 | INFO | [Session #10] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:14:14,681 | INFO | [Session #10] Frame 142 (+4.74s) | truck -> Right Lane (IN)
+2026-12-13 14:14:15,513 | INFO | [Session #10] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:14:18,696 | INFO | [Session #10] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:14:21,685 | INFO | [Session #10] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:14:23,120 | INFO | [Session #10] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:14:23,665 | INFO | [Session #10] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:14:24,444 | INFO | [Session #10] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:14:26,544 | INFO | [Session #10] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:14:28,179 | INFO | [Session #10] Frame 737 (+24.59s) | car -> Left Lane (OUT)
+2026-12-13 14:14:33,720 | INFO | [Session #10] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:14:34,070 | INFO | [Session #10] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:14:37,672 | INFO | [Session #10] Frame 1117 (+37.27s) | car -> Right Lane (IN)
+2026-12-13 14:14:37,775 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:15:02,847 | INFO | Started Session #11 | Source: data/mine/vid/5.MP4
+2026-12-13 14:15:07,210 | INFO | [Session #11] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:15:09,514 | INFO | [Session #11] Frame 141 (+4.70s) | truck -> Right Lane (IN)
+2026-12-13 14:15:11,407 | INFO | [Session #11] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:15:18,136 | INFO | [Session #11] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:15:22,444 | INFO | [Session #11] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:15:24,414 | INFO | [Session #11] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:15:25,100 | INFO | [Session #11] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:15:26,025 | INFO | [Session #11] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:15:28,818 | INFO | [Session #11] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:15:31,007 | INFO | [Session #11] Frame 737 (+24.59s) | car -> Left Lane (OUT)
+2026-12-13 14:15:38,562 | INFO | [Session #11] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:15:39,111 | INFO | [Session #11] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:15:44,311 | INFO | [Session #11] Frame 1117 (+37.27s) | car -> Right Lane (IN)
+2026-12-13 14:15:44,312 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:16:14,685 | INFO | Started Session #12 | Source: data/mine/vid/5.MP4
+2026-12-13 14:16:17,585 | INFO | [Session #12] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:16:18,565 | INFO | [Session #12] Frame 142 (+4.74s) | truck -> Right Lane (IN)
+2026-12-13 14:16:19,343 | INFO | [Session #12] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:16:19,885 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:18:02,367 | INFO | Started Session #13 | Source: data/mine/vid/5.MP4
+2026-12-13 14:18:14,032 | INFO | [Session #13] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:18:15,841 | INFO | [Session #13] Frame 141 (+4.70s) | truck -> Right Lane (IN)
+2026-12-13 14:18:17,296 | INFO | [Session #13] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:18:22,554 | INFO | [Session #13] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:18:26,095 | INFO | [Session #13] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:18:27,812 | INFO | [Session #13] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:18:28,404 | INFO | [Session #13] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:18:29,330 | INFO | [Session #13] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:18:32,017 | INFO | [Session #13] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:18:34,196 | INFO | [Session #13] Frame 739 (+24.66s) | car -> Left Lane (OUT)
+2026-12-13 14:18:41,328 | INFO | [Session #13] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:18:41,827 | INFO | [Session #13] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:18:46,211 | INFO | [Session #13] Frame 1117 (+37.27s) | car -> Right Lane (IN)
+2026-12-13 14:18:46,844 | INFO | [Session #13] Frame 1138 (+37.97s) | car -> Right Lane (IN)
+2026-12-13 14:18:48,646 | INFO | [Session #13] Frame 1201 (+40.07s) | car -> Right Lane (IN)
+2026-12-13 14:18:51,007 | INFO | [Session #13] Frame 1284 (+42.84s) | truck -> Right Lane (IN)
+2026-12-13 14:18:53,443 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:19:10,298 | INFO | Started Session #14 | Source: data/mine/vid/5.MP4
+2026-12-13 14:19:19,934 | INFO | [Session #14] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:19:21,793 | INFO | [Session #14] Frame 141 (+4.70s) | truck -> Right Lane (IN)
+2026-12-13 14:19:22,579 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:19:43,760 | INFO | Started Session #15 | Source: data/mine/vid/5.MP4
+2026-12-13 14:19:46,757 | INFO | [Session #15] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:19:47,772 | INFO | [Session #15] Frame 142 (+4.74s) | truck -> Right Lane (IN)
+2026-12-13 14:19:48,584 | INFO | [Session #15] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:19:51,495 | INFO | [Session #15] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:19:54,165 | INFO | [Session #15] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:19:55,374 | INFO | [Session #15] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:19:55,813 | INFO | [Session #15] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:19:56,453 | INFO | [Session #15] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:19:58,381 | INFO | [Session #15] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:19:59,819 | INFO | [Session #15] Frame 737 (+24.59s) | car -> Left Lane (OUT)
+2026-12-13 14:20:05,527 | INFO | [Session #15] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:20:05,934 | INFO | [Session #15] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:20:09,639 | INFO | [Session #15] Frame 1117 (+37.27s) | car -> Right Lane (IN)
+2026-12-13 14:20:10,194 | INFO | [Session #15] Frame 1138 (+37.97s) | car -> Right Lane (IN)
+2026-12-13 14:20:11,643 | INFO | [Session #15] Frame 1201 (+40.07s) | car -> Right Lane (IN)
+2026-12-13 14:20:13,437 | INFO | [Session #15] Frame 1284 (+42.84s) | truck -> Right Lane (IN)
+2026-12-13 14:20:17,714 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:23:27,530 | INFO | Started Session #16 | Source: data/mine/vid/5.MP4
+2026-12-13 14:23:31,319 | INFO | [Session #16] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:23:32,842 | INFO | [Session #16] Frame 141 (+4.70s) | truck -> Right Lane (IN)
+2026-12-13 14:23:34,087 | INFO | [Session #16] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:23:38,733 | INFO | [Session #16] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:23:41,933 | INFO | [Session #16] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:23:43,327 | INFO | [Session #16] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:23:43,820 | INFO | [Session #16] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:23:44,532 | INFO | [Session #16] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:23:46,505 | INFO | [Session #16] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:23:48,149 | INFO | [Session #16] Frame 739 (+24.66s) | car -> Left Lane (OUT)
+2026-12-13 14:23:53,692 | INFO | [Session #16] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:23:54,085 | INFO | [Session #16] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:23:57,133 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:38:53,900 | INFO | Started Session #17 | Source: data/mine/vid/5.MP4 | Stride: 1 | Press 'q' in console to quit.
+2026-12-13 14:39:03,352 | INFO | [Session #17] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:39:05,337 | INFO | [Session #17] Frame 142 (+4.74s) | truck -> Right Lane (IN)
+2026-12-13 14:39:06,883 | INFO | [Session #17] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:39:10,305 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:39:44,807 | INFO | Started Session #18 | Source: data/mine/vid/5.MP4 | Stride: 1 | Press 'q' in console to quit.
+2026-12-13 14:39:53,500 | INFO | [Session #18] Frame 79 (+2.64s) | car -> Left Lane (OUT)
+2026-12-13 14:39:54,849 | INFO | [Session #18] Frame 142 (+4.74s) | truck -> Right Lane (IN)
+2026-12-13 14:39:55,893 | INFO | [Session #18] Frame 191 (+6.37s) | car -> Left Lane (OUT)
+2026-12-13 14:39:59,718 | INFO | [Session #18] Frame 384 (+12.81s) | truck -> Right Lane (IN)
+2026-12-13 14:40:02,277 | INFO | [Session #18] Frame 505 (+16.85s) | car -> Right Lane (IN)
+2026-12-13 14:40:03,415 | INFO | [Session #18] Frame 557 (+18.59s) | car -> Left Lane (OUT)
+2026-12-13 14:40:03,812 | INFO | [Session #18] Frame 575 (+19.19s) | car -> Right Lane (IN)
+2026-12-13 14:40:04,392 | INFO | [Session #18] Frame 601 (+20.05s) | truck -> Right Lane (IN)
+2026-12-13 14:40:06,028 | INFO | [Session #18] Frame 676 (+22.56s) | car -> Left Lane (OUT)
+2026-12-13 14:40:07,356 | INFO | [Session #18] Frame 737 (+24.59s) | car -> Left Lane (OUT)
+2026-12-13 14:40:12,092 | INFO | [Session #18] Frame 950 (+31.70s) | truck -> Right Lane (IN)
+2026-12-13 14:40:12,470 | INFO | [Session #18] Frame 965 (+32.20s) | car -> Left Lane (OUT)
+2026-12-13 14:40:15,877 | INFO | [Session #18] Frame 1117 (+37.27s) | car -> Right Lane (IN)
+2026-12-13 14:40:16,355 | INFO | [Session #18] Frame 1138 (+37.97s) | car -> Right Lane (IN)
+2026-12-13 14:40:17,802 | INFO | [Session #18] Frame 1201 (+40.07s) | car -> Right Lane (IN)
+2026-12-13 14:40:19,646 | INFO | [Session #18] Frame 1284 (+42.84s) | truck -> Right Lane (IN)
+2026-12-13 14:40:23,864 | INFO | User interrupted processing ('q' pressed).
+2026-12-13 14:41:56,490 | INFO | Started Session #19 | Source: data/mine/vid/5.MP4 | Stride: 1 | Press 'q' in console to quit.
+2026-12-13 14:42:07,029 | INFO | [Session #19] Frame 79 (+2.64s) | class0 -> Left Lane (OUT)
+2026-12-13 14:42:09,936 | INFO | [Session #19] Frame 142 (+4.74s) | class1 -> Right Lane (IN)
+2026-12-13 14:42:12,305 | INFO | [Session #19] Frame 191 (+6.37s) | class0 -> Left Lane (OUT)
+2026-12-13 14:42:13,476 | INFO | User interrupted processing ('q' pressed).
