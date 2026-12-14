@@ -1,5 +1,4 @@
 import argparse
-from asyncio.log import logger
 import csv
 import logging
 import math
@@ -11,13 +10,48 @@ from datetime import datetime
 import cv2
 from ultralytics import solutions
 
-#Traffic Database Management Class
+
+# Logger configuration
+def configure_logger(
+    log_file: str = "vehicle_detections.log",
+    console_events: bool = False,
+) -> logging.Logger:
+    logger = logging.getLogger("VehicleCounter")
+    logger.setLevel(logging.INFO)
+    logger.handlers.clear()
+
+    fmt = logging.Formatter("%(asctime)s | %(levelname)s | %(message)s")
+
+    file_handler = logging.FileHandler(log_file, encoding="utf-8")
+    file_handler.setFormatter(fmt)
+    logger.addHandler(file_handler)
+
+    if console_events:
+        stream_handler = logging.StreamHandler()
+        stream_handler.setFormatter(fmt)
+        logger.addHandler(stream_handler)
+
+    return logger
+
+
+def check_console_quit() -> bool:
+    """Non-blocking check for 'q' in the Windows console."""
+    if not sys.stdin or not sys.stdin.isatty():
+        return False
+    while msvcrt.kbhit():
+        if msvcrt.getwch().lower() == "q":
+            return True
+    return False
+
+
+# Traffic Database Management Class
 class TrafficDatabase:
-    #initalize
     def __init__(self, db_path: str = "traffic_history.db"):
         self.db_path = db_path
         self.conn = sqlite3.connect(self.db_path)
         self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA journal_mode=WAL;")
+        self.conn.execute("PRAGMA synchronous=NORMAL;")
         self._init_schema()
 
     def _init_schema(self):
@@ -57,7 +91,6 @@ class TrafficDatabase:
             )
         self._migrate_schema()
 
-    #migrate schema to add new columns if missing
     def _migrate_schema(self):
         existing_cols = {
             row["name"]
@@ -77,7 +110,6 @@ class TrafficDatabase:
                         f"ALTER TABLE sessions ADD COLUMN {col} {col_def}"
                     )
 
-    #start a new session
     def start_session(self, video_source: str) -> int:
         started_at = datetime.now().astimezone().isoformat(timespec="seconds")
         with self.conn:
@@ -86,8 +118,7 @@ class TrafficDatabase:
                 (str(video_source), started_at),
             )
             return cursor.lastrowid
-        
-    #log a vehicle event
+
     def log_vehicle_event(
         self,
         session_id: int,
@@ -118,7 +149,6 @@ class TrafficDatabase:
                 ),
             )
 
-    #end the current session
     def end_session(
         self,
         session_id: int,
@@ -158,9 +188,9 @@ class TrafficDatabase:
     def close(self):
         self.conn.close()
 
-    #latency tracker
+
+# Latency Tracker
 class LatencyTracker:
-    #initialize
     def __init__(self, warmup_frames: int = 5):
         self.warmup_frames = warmup_frames
         self.capture_samples_ms: list[float] = []
@@ -170,8 +200,7 @@ class LatencyTracker:
         self.e2e_samples_ms: list[float] = []
         self.wall_start: float | None = None
         self.wall_end: float | None = None
-    
-    #record a frame's latency
+
     def record_frame(
         self,
         frame_index: int,
@@ -195,7 +224,6 @@ class LatencyTracker:
         self.display_samples_ms.append(display_sec * 1000.0)
         self.e2e_samples_ms.append(e2e_sec * 1000.0)
 
-    #compute percentile
     @staticmethod
     def _percentile(sorted_vals: list[float], pct: float) -> float:
         if not sorted_vals:
@@ -205,7 +233,7 @@ class LatencyTracker:
             max(0, math.ceil((pct / 100.0) * len(sorted_vals)) - 1),
         )
         return sorted_vals[idx]
-    
+
     def summary(self) -> dict[str, float]:
         n = len(self.e2e_samples_ms)
         if n == 0:
@@ -258,7 +286,6 @@ class LatencyTracker:
             "wall_clock_fps": (n / wall_sec) if wall_sec > 0 else 0.0,
         }
 
-    #print a latency report
     def print_report(self):
         s = self.summary()
         n = int(s["frames_measured"])
@@ -299,7 +326,7 @@ class LatencyTracker:
         )
 
 
-    #traffic analytics from database
+# Traffic Analytics from Database
 class TrafficAnalytics:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -436,34 +463,21 @@ class TrafficAnalytics:
         print(f"Exported {len(rows)} historical records to '{output_csv}'.")
 
 
-    #vehicle counting and logging
-def configure_logger(log_file: str = "vehicle_detections.log") -> logging.Logger:
-
-    #setup
-    logger = logging.getLogger("VehicleCounter")
-    logger.setLevel(logging.INFO)
-    if not logger.handlers:
-        fmt = logging.Formatter("%(asctime)s | %(levelname)s | %(message)s")
-        file_handler = logging.FileHandler(log_file, encoding="utf-8")
-        file_handler.setFormatter(fmt)
-        stream_handler = logging.StreamHandler()
-        stream_handler.setFormatter(fmt)
-        logger.addHandler(file_handler)
-        logger.addHandler(stream_handler)
-    return logger
-
-    #the counter
+# Vehicle Counter
 def run_counter(
     source: str,
     model_path: str,
     db: TrafficDatabase,
     show: bool = False,
+    stride: int = 1,
+    console_events: bool = False,
 ):
-    logger = configure_logger()
+    logger = configure_logger(console_events=console_events)
     cap = cv2.VideoCapture(source)
     assert cap.isOpened(), f"Error reading video file or stream: {source}"
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    stride = max(1, stride)
     region_points = [(20, 600), (1260, 600), (1260, 360), (20, 360)]
 
     counter = solutions.ObjectCounter(
@@ -471,28 +485,34 @@ def run_counter(
         region=region_points,
         model=model_path,
         classes=[0, 1],
+        imgsz=640,
+        tracker="bytetrack.yaml",
         line_width=2,
         device=0,
     )
 
-    #setup
     session_id = db.start_session(source)
-    logger.info(f"Started Session #{session_id} | Source: {source}")
+    start_msg = (
+        f"Started Session #{session_id} | Source: {source} | Stride: {stride} | "
+        "Press 'q' in window or console to quit."
+    )
+    print(start_msg)
+    logger.info(start_msg)
 
     START_COUNT_FRAME = 5
     latency_tracker = LatencyTracker(warmup_frames=START_COUNT_FRAME)
     current_frame = 0
+    processed_count = 0
     last_results = None
 
     previous_counts: dict[tuple[str, str], int] = {}
     lane_map = {"IN": "Right Lane", "OUT": "Left Lane"}
 
-    
     try:
-        #while there is another frame
         while cap.isOpened():
             t_e2e_start = time.perf_counter()
 
+            # Stage 1: Direct VideoCapture read
             t_cap_start = t_e2e_start
             success, im0 = cap.read()
             t_cap_end = time.perf_counter()
@@ -501,13 +521,21 @@ def run_counter(
                 logger.info("Video processing completed or stream ended.")
                 break
 
-            #timer start
             current_frame += 1
+
+            # Skip intermediate frames if stride > 1
+            if (current_frame - 1) % stride != 0:
+                continue
+
+            processed_count += 1
+
+            # Stage 2: Object Detection, Tracking & Counting
             t_inf_start = time.perf_counter()
             results = counter(im0)
             last_results = results
             t_inf_end = time.perf_counter()
 
+            # Stage 3: Delta Evaluation, File Logging & SQLite Persistence
             t_persist_start = time.perf_counter()
             current_classwise = getattr(
                 last_results,
@@ -518,7 +546,6 @@ def run_counter(
             now_iso = datetime.now().astimezone().isoformat(timespec="milliseconds")
             video_offset_sec = current_frame / fps
 
-            #log events
             for cls_name, counts in current_classwise.items():
                 if not isinstance(counts, dict):
                     continue
@@ -547,38 +574,39 @@ def run_counter(
                         previous_counts[(cls_name, direction)] = new_total
             t_persist_end = time.perf_counter()
 
-            #display and key handling
+            # Stage 4: Display / Quit Key Handling
             t_disp_start = time.perf_counter()
+            gui_quit = False
+            if show:
+                window_closed = (
+                    cv2.getWindowProperty("Ultralytics Solutions", cv2.WND_PROP_VISIBLE) < 1
+                )
+                key_quit = (cv2.waitKey(1) & 0xFF) == ord("q")
+                gui_quit = window_closed or key_quit
+
+            console_quit = check_console_quit()
             t_disp_end = time.perf_counter()
 
-            #End-to-End Frame Timer End
             t_e2e_end = t_disp_end
 
             latency_tracker.record_frame(
-                frame_index=current_frame,
+                frame_index=processed_count,
                 capture_sec=t_cap_end - t_cap_start,
                 inference_sec=t_inf_end - t_inf_start,
                 persistence_sec=t_persist_end - t_persist_start,
                 display_sec=t_disp_end - t_disp_start,
                 e2e_sec=t_e2e_end - t_e2e_start,
             )
-            
-            #q to quit  
-            quit_requested = False
-            if sys.stdin and sys.stdin.isatty():
-                while msvcrt.kbhit():
-                    if msvcrt.getwch().lower() == "q":
-                        quit_requested = True
-                        break
 
-            if quit_requested:
+            if gui_quit or console_quit:
+                print("Stopping pipeline ('q' pressed)...")
                 logger.info("User interrupted processing ('q' pressed).")
                 break
 
-    #cleanup and finalize
     finally:
         cap.release()
-        cv2.destroyAllWindows()
+        if show:
+            cv2.destroyAllWindows()
 
         stats = latency_tracker.summary()
         db.end_session(
@@ -607,9 +635,11 @@ def run_counter(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Vehicle Counter with Historical Analytics")
-    parser.add_argument("--source", default="data/mine/vid/5.MP4", help="Video path or stream URL")
-    parser.add_argument("--model", default="runs/detect/train-9/weights/best.pt", help="YOLO weights path")
+    parser.add_argument("--source", default="data/mine/vid/4.MP4", help="Video path or stream URL")
+    parser.add_argument("--model", default="runs/detect/train-9/weights/best.engine", help="YOLO weights path")
     parser.add_argument("--db", default="traffic_history.db", help="SQLite database path")
+    parser.add_argument("--stride", type=int, default=1, help="Process every Nth frame (e.g., 2 = 2x skip)")
+    parser.add_argument("--console-events", action="store_true", help="Also print every crossing to console")
     parser.add_argument("--no-show", action="store_true", help="Disable OpenCV display window")
     parser.add_argument("--analytics-only", action="store_true", help="Print historical report without running video")
     parser.add_argument("--export-csv", default="", help="Optional CSV path to export all historical events")
@@ -622,7 +652,9 @@ if __name__ == "__main__":
                 source=args.source,
                 model_path=args.model,
                 db=database,
-                show=False,
+                show=not args.no_show,
+                stride=args.stride,
+                console_events=args.console_events,
             )
 
         analytics = TrafficAnalytics(database.conn)
