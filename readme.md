@@ -37,6 +37,7 @@
 | `--no-show` | `flag` | `False` | Disable the OpenCV display window. |
 | `--analytics-only` | `flag` | `False` | Print the historical report without running video processing. |
 | `--export-csv` | `str` | `""` | Optional file path to export all historical events as a CSV. |
+
 to count vehicles `Q` to quit. Prints counts and timing when done.
 `python count.py --source data/mine/vidcompressed/4.mp4` works from the cloned repository with exported fine-tuned model.
 ## Notes
