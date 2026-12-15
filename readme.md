@@ -3,8 +3,8 @@
 - Ultralytics, OpenCV, tensorrt and keyboard listener `pip install ultralytics opencv-python pynput tensorrt`
 - torch with NVIDIA GPU with CUDA support is required 
 - installing torch varies based on your system - look at https://pytorch.org/get-started/locally/
-- yolo26n.pt to large to upload to github dowmload from https://platform.ultralytics.com/ultralytics/yolo26/yolo26x and leave in main folder
-- the quit funcionallity is windows only
+- yolo26x.pt to large to upload to github download from https://platform.ultralytics.com/ultralytics/yolo26/yolo26x and leave in main folder
+- the quit functionality is windows only
 ## Running the code
 #### 1.  Auto-Annotate Raw Videos 
 - `python dataAnnotate.py` annotates frames from the selected videos and saves them.
@@ -23,7 +23,7 @@
 `python splitDataset.py` splits the dataset based on the chosen presents.
 #### 4. Fine-Tune the Model
 `python fineTune.py` trains the detector with chosen parameters.
-#### 5. Export Fine-tuned Model (importatnt)
+#### 5. Export Fine-tuned Model (important)
 `yolo export model=runs/detect/train-9/weights/best.pt format=engine imgsz=640` you must export a model for your system to have the correct cuda version.
 #### 6. Count Vehicles
 `python count.py` with these args:
@@ -38,8 +38,8 @@
 | `--analytics-only` | `flag` | `False` | Print the historical report without running video processing. |
 | `--export-csv` | `str` | `""` | Optional file path to export all historical events as a CSV. |
 to count vehicles `Q` to quit. Prints counts and timing when done.
-`python count.py --source data/mine/vidcompressed/4.mp4` works from the cloned repositroy with exported fine-tuned model.
+`python count.py --source data/mine/vidcompressed/4.mp4` works from the cloned repository with exported fine-tuned model.
 ## Notes
 - due to LFS limitations only compressed videos have been included
-- pretraind models used are YOLO26n and YOLO26x
+- pretrained models used are YOLO26n and YOLO26x
 - countOld.py and count.py were updated from last submission implementing persistent logging and analytics and some speedups. 
